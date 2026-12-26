@@ -7,13 +7,12 @@ function App() {
   const [dragOverIndex, setDragOverIndex] = useState(null);
 
   const handleDragStart = (e, index) => {
-    // Firefox mein drag tabhi shuru hota hai jab data set ho
     e.dataTransfer?.setData("text/plain", String(index));
     setDraggedIndex(index);
   };
 
   const handleDragOver = (e, index) => {
-    e.preventDefault(); // iske bina drop nahi hota
+    e.preventDefault(); 
     setDragOverIndex(index);
   };
 
@@ -26,7 +25,6 @@ function App() {
     e.preventDefault();
     if (draggedIndex === null) return;
 
-    // Swap nahi: item ko nikaal kar target position par daalo
     setDigits((prev) => {
       const next = [...prev];
       const [moved] = next.splice(draggedIndex, 1);
@@ -46,7 +44,7 @@ function App() {
   return (
     <main className="card">
       <h1>Drag &amp; Drop Digits</h1>
-      <p className="subtitle">Drag the boxes to reorder the digits 0-9.</p>
+      <p className="subtitle">Drag the boxes to reorder the digits 0–9.</p>
 
       <div className="grid">
         {digits.map((digit, index) => (
